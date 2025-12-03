@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1:</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+    <h1>Завдання 1:</h1>
+    
+    <h3>Умова завдання:</h3>
+    <ul>
+        <li>Підрахувати кількість символів <b>'.'</b>, що стоять перед пробілом.</li>
+        <li>Замінити кожну пару символів <b>'ST'</b> на символ <b>'P'</b>.</li>
+    </ul>
+
+    <p>Натисніть кнопку нижче, щоб запустити скрипт.</p>
+
+    <button onclick="processText()">Ввести текст та перевірити</button>
+    </div>
+
+    <script>
+        function processText() {
+            let defaultText = "Це тестовий рядок ST. Тут є крапка перед пробілом.";
+            
+            let text = prompt("Введіть текст:", defaultText);
+
+            if (text === null) {
+                return;
+            }
+
+            let matches = text.match(/\. /g);
+            let count = matches ? matches.length : 0;
+
+            let resultText = text.replace(/ST/g, 'P');
+
+            alert("Результат:\n\n" +
+                  "Кількість крапок перед пробілом: " + count + "\n" +
+                  "Текст після заміни: " + resultText);
+        }
+    </script>
+
+</body>
+</html>

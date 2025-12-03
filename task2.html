@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2:</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+    <h1>Завдання 2:</h1>
+    
+    <h3>Умова завдання:</h3>
+    <ul>
+        <li><b>Перестановка:</b> Третє слово рядка поставити після першого.</li>
+        <li><b>Підрахунок:</b> Визначити кількість слів, у яких перша та остання літери збігаються.</li>
+    </ul>
+
+    <p>Натисніть кнопку, щоб запустити виконання.</p>
+
+    <button onclick="processText()">Ввести текст та перевірити</button>
+    </div>
+
+    <script>
+        function processText() {
+            let defaultText = "Ага, зараз дід ввів радар у шалаш.";
+            
+            let text = prompt("Введіть речення:", defaultText);
+
+            if (text === null || text.trim() === "") {
+                return;
+            }
+
+            let words = text.trim().split(/\s+/);
+            
+            let sameLetterCount = 0;
+            for (let i = 0; i < words.length; i++) {
+                let cleanWord = words[i].replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ]/g, '').toLowerCase();
+                
+                if (cleanWord.length > 0) {
+                    if (cleanWord[0] === cleanWord[cleanWord.length - 1]) {
+                        sameLetterCount++;
+                    }
+                }
+            }
+
+            let modifiedText = "";
+            if (words.length >= 3) {
+                let word3 = words[2];
+                words.splice(2, 1);
+                words.splice(1, 0, word3);
+                modifiedText = words.join(" ");
+            } else {
+                modifiedText = "У реченні менше трьох слів, перестановка неможлива.";
+            }
+
+            alert("Результат:\n\n" +
+                  "Кількість слів з однаковою першою і останньою літерою: " + sameLetterCount + "\n\n" +
+                  "Речення після перестановки слів:\n" + modifiedText);
+        }
+    </script>
+
+</body>
+</html>

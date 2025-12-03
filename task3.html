@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3:</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+    <h1>Завдання 3:</h1>
+    
+    <h3>Умова завдання:</h3>
+    <ul>
+        <li>Написати програму шифрування.</li>
+        <li>Кожну літеру замінити наступною за нею в алфавіті.</li>
+        <li>Літера <b>«я»</b> має переходити в <b>«а»</b> (так само для <b>«z»</b> -> <b>«a»</b>).</li>
+    </ul>
+
+    <p>Натисніть кнопку, щоб ввести текст для шифрування.</p>
+
+    <button onclick="encryptText()">Зашифрувати повідомлення</button>
+    </div>
+
+    <script>
+        function encryptText() {
+            let defaultText = "Тестування шифру: Z-index, ЯваСкрипт та Python.";
+            
+            let text = prompt("Введіть текст для шифрування:", defaultText);
+
+            if (text === null) {
+                return;
+            }
+
+            let result = "";
+            
+            const ukrLower = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
+            const ukrUpper = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";
+            const engLower = "abcdefghijklmnopqrstuvwxyz";
+            const engUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let newChar = char;
+
+                if (ukrLower.includes(char)) {
+                    let idx = ukrLower.indexOf(char);
+                    newChar = idx === ukrLower.length - 1 ? ukrLower[0] : ukrLower[idx + 1];
+                } 
+                else if (ukrUpper.includes(char)) {
+                    let idx = ukrUpper.indexOf(char);
+                    newChar = idx === ukrUpper.length - 1 ? ukrUpper[0] : ukrUpper[idx + 1];
+                }
+                else if (engLower.includes(char)) {
+                    let idx = engLower.indexOf(char);
+                    newChar = idx === engLower.length - 1 ? engLower[0] : engLower[idx + 1];
+                }
+                else if (engUpper.includes(char)) {
+                    let idx = engUpper.indexOf(char);
+                    newChar = idx === engUpper.length - 1 ? engUpper[0] : engUpper[idx + 1];
+                }
+
+                result += newChar;
+            }
+
+            alert("Результат шифрування:\n\n" +
+                  "Оригінал: " + text + "\n" +
+                  "Зашифровано: " + result);
+        }
+    </script>
+
+</body>
+</html>

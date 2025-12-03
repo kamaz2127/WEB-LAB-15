@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 4:</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+    <h1>Завдання 4:</h1>
+    
+    <h3>Умова завдання:</h3>
+    <ul>
+        <li>У кожному слові перемішати літери місцями.</li>
+        <li><b>Важливо:</b> Перша та остання літера слова повинні залишитися на своїх місцях.</li>
+        <li>Розділові знаки не чіпати.</li>
+    </ul>
+
+    <p>Натисніть кнопку, щоб ввести текст.</p>
+
+    <button onclick="scrambleText()">Перемішати літери в словах</button>
+    </div>
+
+    <script>
+        function scrambleText() {
+            let defaultText = "Це просте завдання для лабораторної роботи. Кембриджський ефект.";
+            
+            let text = prompt("Введіть текст:", defaultText);
+
+            if (text === null) {
+                return;
+            }
+
+            function shuffleWord(word) {
+                if (word.length <= 3) {
+                    return word;
+                }
+
+                let firstChar = word[0];
+                let lastChar = word[word.length - 1];
+                let middle = word.slice(1, -1).split("");
+
+                middle.sort(() => 0.5 - Math.random());
+
+                return firstChar + middle.join("") + lastChar;
+            }
+
+            let result = text.replace(/[a-zA-Zа-яА-ЯіІїЇєЄґҐ]+/g, shuffleWord);
+
+            alert("Результат:\n\n" +
+                  "Оригінал: " + text + "\n\n" +
+                  "З перемішаними літерами:\n" + result);
+        }
+    </script>
+
+</body>
+</html>
